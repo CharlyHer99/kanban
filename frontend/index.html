@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Kanban</title>
+    <link rel="stylesheet" href="./styles/style.css">
+    <link rel="stylesheet" href="./styles/btn.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<h1>Mi Kanban</h1>
+
+<button onclick="openModal()" class="btn">+ Nueva Tarea</button>
+<button onclick="openProjectModal()" class="btn">+ Nuevo Proyecto</button>
+<!-- <select id="filterProject" onchange="filterTasks()"></select> -->
+
+<!-- Modal Tarea-->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <h2>Nueva tarea</h2>
+
+        <input type="text" id="title" placeholder="Título"><br>
+        <textarea id="description" placeholder="Descripción"></textarea><br>
+        <label>Prioridad</label>
+        <select id="priority">
+            <option value="1">Alta</option>
+            <option value="2" selected>Media</option>
+            <option value="3">Baja</option>
+        </select>
+
+        <label>Proyecto</label>
+        <select id="project"></select>
+
+        <label>Fecha inicio</label>
+        <input type="date" id="start_date"><br>
+
+        <label>Fecha compromiso</label>
+        <input type="date" id="due_date"><br>
+
+        <button onclick="createTask()" id="save">Guardar</button>
+        <button onclick="closeModal()" id="cancel">Cancelar</button>
+    </div>
+</div>
+
+<!-- Modal Proyecto -->
+<div id="projectModal" class="modal">
+<div class="modal-content">
+    <h2>Nuevo Proyecto</h2>
+
+    <input type="text" id="project_name" placeholder="Nombre del proyecto"><br>
+    <textarea id="project_desc" placeholder="Descripción"></textarea><br>
+
+    <button onclick="createProject()">Guardar</button>
+    <button onclick="closeProjectModal()">Cancelar</button>
+</div>
+</div>
+
+<div class="board">
+    <div class="column" id="pending">
+        <h2>Pendiente</h2>
+    </div>
+    <div class="column" id="in_progress">
+        <h2>En proceso</h2>
+    </div>
+    <div class="column" id="done">
+        <h2>Terminado</h2>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
