@@ -1,13 +1,231 @@
-#save{
-    background-color: #4caf50;
-    border: #4caf50;
-    color: white;
-    border-radius: 20px;
-
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f9;
+    padding: 20px;
 }
 
-#save :hover{
+/* =========================
+   BOTONES
+========================= */
+.btn, #save {
+    background-color: #4caf50;
+    border: none;
+    color: white;
+    border-radius: 20px;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:hover, #save:hover {
     background-color: #1c411d;
-    border: #1c411d;
-    
+}
+
+/* BOTÓN CANCELAR */
+#cancel {
+    background-color: #ccc;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+#cancel:hover {
+    background-color: #999;
+}
+
+/* =========================
+   🎯 FILTROS UNIFICADOS
+========================= */
+.filters {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.filterProject{
+    padding-top: 50% !important;
+    position: relative !important;
+    top: 20px !important;
+}
+
+/* TODOS LOS CONTROLES IGUALES */
+.filters select,
+.filters .choices {
+    height: 36px;
+    min-width: 180px;
+    max-width: 200px;
+    font-size: 13px;
+}
+
+/* SELECT NORMAL */
+.filters select {
+    padding: 0 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.filters select:hover {
+    border-color: #999;
+}
+
+.filters select:focus {
+    outline: none;
+    border-color: #4caf50;
+    box-shadow: 0 0 0 2px rgba(76,175,80,0.2);
+}
+
+/* =========================
+   MODAL
+========================= */
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* INPUTS */
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 6px;
+    font-size: 14px;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus,
+.modal-content select:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+/* =========================
+   BOARD
+========================= */
+#board {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* FILA DE PROYECTO */
+.project-row {
+    background: #f9fafc;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+/* TITULO PROYECTO */
+.project-row h3 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+/* COLUMNAS */
+.project-columns {
+    display: flex;
+    gap: 15px;
+}
+
+/* COLUMNA */
+.column {
+    flex: 1;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px;
+    min-height: 100px;
+}
+
+/* HEADER COLUMNA */
+.column h4 {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #666;
+}
+
+/* =========================
+   TARJETAS
+========================= */
+.task {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.task:hover {
+    transform: scale(1.02);
+}
+
+
+/* =========================
+   🔍 CHOICES.JS (LIMPIO)
+========================= */
+.filters .choices {
+    display: flex;
+    align-items: center;
+}
+
+/* INPUT */
+.choices__inner {
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 10px !important;
+    border-radius: 10px !important;
+    border: 1px solid #ddd !important;
+    background: #fff !important;
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+}
+
+/* HOVER */
+.choices__inner:hover {
+    border-color: #999 !important;
+}
+
+/* FOCUS */
+.is-focused .choices__inner {
+    border-color: #4caf50 !important;
+    box-shadow: 0 0 0 2px rgba(76,175,80,0.2);
+}
+
+/* TEXTO */
+.choices__item {
+    font-size: 13px;
+}
+
+/* DROPDOWN */
+.choices__list--dropdown {
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 13px;
+}
+
+/* OPCIONES */
+.choices__item--choice {
+    padding: 6px 10px;
+}
+
+.choices__item--choice:hover {
+    background-color: #eef3ff;
+}
+
+/* FLECHA */
+.choices[data-type*="select-one"]::after {
+    top: 45%;
+    right: 10px;
 }

@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const pool = require("../db");
+const { pool } = require("../db");
 
 // Obtener proyectos
 router.get("/", async (req, res) => {
@@ -10,14 +10,15 @@ router.get("/", async (req, res) => {
 
 // Crear proyecto
 router.post("/", async (req, res) => {
-    const { name, description } = req.body;
+    const { project, description } = req.body;
+
 
     await (await pool).request()
-        .input("name", name)
+        .input("name", project)
         .input("description", description)
         .query(`
-            INSERT INTO Projects (name, description)
-            VALUES (@name, @description)
+            INSERT INTO Projects (name, description, created_at)
+            VALUES (@name, @description, getDate())
         `);
 
     res.send("Proyecto creado");

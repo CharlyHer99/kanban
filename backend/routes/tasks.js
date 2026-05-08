@@ -4,13 +4,20 @@ const { pool } = require("../db");
 
 // Obtener tareas
 router.get("/", async (req, res) => {
-    const result = await (await pool).request().query("SELECT * FROM Tasks");
+    console.log("🔥 ESTA RUTA SE ESTA EJECUTANDO");
+
+    const result = await (await pool).request().query(`
+        SELECT t.*, p.name as project_name 
+        FROM Tasks t 
+        LEFT JOIN Projects p ON t.project_id = p.id
+    `);
+
     res.json(result.recordset);
 });
 
 // Crear tarea
 router.post("/", async (req, res) => {
-    const { title, description, start_date, due_date, priority } = req.body;
+    const { title, description, start_date, due_date, priority, project_id } = req.body;
 
     await (await pool).request()
         .input("title", title)
@@ -18,9 +25,10 @@ router.post("/", async (req, res) => {
         .input("start_date", start_date)
         .input("due_date", due_date)
         .input("priority", priority)
+        .input("project_id", project_id)
         .query(`
-            INSERT INTO Tasks (title, description, status, start_date, due_date, priority)
-            VALUES (@title, @description, 'pending', @start_date, @due_date, @priority)
+            INSERT INTO Tasks (title, description, status, start_date, due_date, priority, project_id)
+            VALUES (@title, @description, 'pending', @start_date, @due_date, @priority, @project_id)
         `);
 
     res.send("Tarea creada");
@@ -62,7 +70,7 @@ router.delete("/:id", async (req, res) => {
 
 // Actualizar tarea
 router.put("/edit/:id", async (req, res) => {
-    const { title, description, start_date, due_date, priority } = req.body;
+    const { title, description, start_date, due_date, priority, project_id } = req.body;
 
     await (await pool).request()
         .input("id", req.params.id)
@@ -71,13 +79,15 @@ router.put("/edit/:id", async (req, res) => {
         .input("start_date", start_date)
         .input("due_date", due_date)
         .input("priority", priority)
+        .input("project_id", project_id)
         .query(`
             UPDATE Tasks
             SET title=@title,
                 description=@description,
                 start_date=@start_date,
                 due_date=@due_date,
-                priority=@priority
+                priority=@priority,
+                project_id=@project_id
             WHERE id=@id
         `);
 

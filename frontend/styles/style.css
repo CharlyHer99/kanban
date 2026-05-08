@@ -237,6 +237,45 @@ body {
 }
 
 
+
+.project-row {
+    margin-bottom: 30px;
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.project-row-title {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.project-columns {
+    display: flex;
+    gap: 10px;
+}
+
+.column {
+    flex: 1;
+    background: #eee;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.filters select {
+    padding: 6px;
+    border-radius: 6px;
+}
+
+
+
 .task.priority-1 { border-left: 4px solid red; }
 .task.priority-2 { border-left: 4px solid orange; }
 .task.priority-3 { border-left: 4px solid green; }
